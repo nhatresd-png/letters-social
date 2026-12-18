@@ -3,7 +3,10 @@ function PostCard({ post, onLike }) {
   return (
     <article className="post-card">
       <div className="post-meta">
-        <strong>{post.author}</strong>
+        <div>
+          <strong>{post.author}</strong>
+          {post.topic && <span className="topic-badge">{post.topic}</span>}
+        </div>
         <span>{post.time}</span>
       </div>
       <p>{post.content}</p>
