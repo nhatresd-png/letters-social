@@ -140,3 +140,118 @@ button:hover {
   font-size: 12px;
   font-weight: bold;
 }
+
+/* Nút Thích/Hủy thích & Khu vực Bình luận */
+.post-stats {
+  color: #64748b;
+  font-size: 14px;
+}
+
+.post-action-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+button.btn-liked {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+button.btn-liked:hover {
+  background: #fecaca;
+}
+
+button.btn-secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+button.btn-secondary:hover {
+  background: #cbd5e1;
+}
+
+.comments-section {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.comments-empty {
+  margin: 0 0 10px;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.comments-list {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comment-item {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+
+.comment-header span {
+  color: #64748b;
+  font-size: 12px;
+}
+
+.comment-body {
+  margin: 0;
+  font-size: 14px;
+  color: #334155;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.comment-form input {
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.comment-form input:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.comment-author-input {
+  width: 150px;
+}
+
+.comment-text-input {
+  flex: 1;
+  min-width: 180px;
+}
+
+/* Buổi 7 - Bài 1: Thông báo bảng tin trống */
+.empty-feed {
+  padding: 22px;
+  border-radius: 10px;
+  background: #eef7ff;
+  color: #15527b;
+  margin-top: 18px;
+}

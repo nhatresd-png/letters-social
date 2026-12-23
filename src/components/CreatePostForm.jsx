@@ -1,14 +1,7 @@
 import { useState } from 'react'
+import { sanitizeText } from '../utils/sanitize'
 
 const MAX_CONTENT_LENGTH = 250
-
-// Hàm khử trùng và chuẩn hóa chuỗi đầu vào
-function sanitizeText(rawText) {
-  return rawText
-    .replace(/<[^>]*>/g, '') // Loại bỏ thẻ HTML thô (vd: <script>, <b>)
-    .replace(/[ \t]+/g, ' ') // Gộp nhiều dấu cách liên tiếp thành 1 dấu cách
-    .trim() // Xóa khoảng trắng dư ở đầu và cuối
-}
 
 function CreatePostForm({ onAddPost }) {
   const [author, setAuthor] = useState('')

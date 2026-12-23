@@ -4,6 +4,7 @@ import CreatePostForm from './components/CreatePostForm'
 import NewsFeed from './components/NewsFeed'
 import Footer from './components/Footer'
 import { initialPosts } from './data/posts'
+import { formatCurrentTime } from './utils/sanitize'
 
 function App() {
   const [posts, setPosts] = useState(initialPosts)
@@ -11,18 +12,15 @@ function App() {
   console.log('Render App')
 
   function handleAddPost(newPostData) {
-    const now = new Date()
-    const formattedTime = now.toLocaleTimeString('vi-VN', {
-      hour: '2-digit',
-      minute: '2-digit',
-    })
     const newPost = {
       id: Date.now(),
       author: newPostData.author,
       topic: newPostData.topic,
-      time: formattedTime,
+      time: formatCurrentTime(),
       content: newPostData.content,
       likes: 0,
+      isLiked: false,
+      comments: [],
     }
     // Thêm bài viết mới lên đầu danh sách theo nguyên tắc bất biến
     setPosts((prev) => [newPost, ...prev])
@@ -30,8 +28,30 @@ function App() {
 
   function handleLike(id) {
     setPosts((prev) =>
+      prev.map((post) => {
+        if (post.id !== id) return post
+        const nextLiked = !post.isLiked
+        return {
+          ...post,
+          isLiked: nextLiked,
+          likes: nextLiked ? post.likes + 1 : Math.max(0, post.likes - 1),
+        }
+      }),
+    )
+  }
+
+  function handleAddComment(postId, commentData) {
+    const newComment = {
+      id: Date.now(),
+      author: commentData.author,
+      text: commentData.text,
+      time: formatCurrentTime(),
+    }
+    setPosts((prev) =>
       prev.map((post) =>
-        post.id === id ? { ...post, likes: post.likes + 1 } : post,
+        post.id === postId
+          ? { ...post, comments: [...(post.comments ?? []), newComment] }
+          : post,
       ),
     )
   }
@@ -48,7 +68,13 @@ function App() {
         <button type="button" onClick={() => setShowFeed((prev) => !prev)}>
           {showFeed ? 'Ẩn bảng tin' : 'Hiện bảng tin'}
         </button>
-        {showFeed && <NewsFeed posts={posts} onLike={handleLike} />}
+        {showFeed && (
+          <NewsFeed
+            posts={posts}
+            onLike={handleLike}
+            onAddComment={handleAddComment}
+          />
+        )}
       </main>
       <Footer />
     </>
